@@ -1,23 +1,23 @@
-import logo from './logo.svg';
+import { useState } from 'react';
 import './App.css';
+import Mains from './component/Mains';
+import Previews from './component/Previews';
 
 function App() {
+  const [id, setId] = useState(1); 
+
+  function setData(selectedId) {
+    setId(selectedId);
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="App-layout-container">
+      <div className="main-area-wrapper">
+        <Mains setData={setData} />
+      </div>
+      <div className="preview-area-wrapper">
+        <Previews id={id} />
+      </div>
     </div>
   );
 }
